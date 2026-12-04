@@ -1,5 +1,5 @@
 # A part of NonVisual Desktop Access (NVDA)
-# Copyright (C) 2011-2026 NV Access Limited, Babbage B.v., Cyrille Bougot, Julien Cochuyt, Accessolutions, Bill Dengler, Joseph Lee, Takuya Nishimoto, Leonard de Ruijter
+# Copyright (C) 2011-2026 NV Access Limited, Babbage B.v., Cyrille Bougot, Julien Cochuyt, Accessolutions, Bill Dengler, Joseph Lee, Takuya Nishimoto, Leonard de Ruijter, Shimmy0530
 # This file may be used under the terms of the GNU General Public License, version 2 or later, as modified by the NVDA license.
 # For full terms and any additional permissions, see the NVDA license file: https://github.com/nvaccess/nvda/blob/master/copying.txt
 
@@ -39,8 +39,9 @@ import gui
 import gui.contextHelp
 from gui import guiHelper
 from gui.dpiScalingHelper import DpiScalingHelperMixinWithoutInit
+from gui.progressDialog import _DeterminateProgressDialog
 
-from .message import DialogType, MessageDialog, ReturnCode, displayDialogAsModal
+from .message import DialogType, DisplayableError, MessageDialog, ReturnCode, displayDialogAsModal
 
 
 def _shouldWarnBeforeUpdate() -> bool:
@@ -256,7 +257,7 @@ def doInstall(
 	For updates that are not silent, the user is asked whether to end other copies of NVDA that keep running.
 	The installation fails if the user chooses not to end them.
 	"""
-	progressDialog = gui.IndeterminateProgressDialog(
+	progressDialog = _DeterminateProgressDialog(
 		gui.mainFrame,
 		# Translators: The title of the dialog presented while NVDA is being updated.
 		_("Updating NVDA")
@@ -269,24 +270,30 @@ def doInstall(
 		# Translators: The message displayed while NVDA is being installed.
 		else _("Please wait while NVDA is being installed"),
 	)
-	shouldTerminateRunningNVDA = isUpdate and not silent and _isOtherNVDARunning()
+	shouldTerminateRunningNVDA = False
+	if isUpdate and not silent:
+		progressDialog.setStep(installer._InstallStep.WAIT_FOR_RUNNING_COPIES)
+		shouldTerminateRunningNVDA = _isOtherNVDARunning()
 	if shouldTerminateRunningNVDA and not _confirmTerminateRunningNVDA():
 		progressDialog.done()
 		log.warning("Installation cancelled, the user chose not to end the running copies of NVDA")
 		_showInstallationFailedError()
 		return
+	if not shell32.IsUserAnAdmin():
+		progressDialog.setStep(installer._InstallStep.ELEVATE)
 	try:
-		res = systemUtils.execElevated(
-			config.SLAVE_FILENAME,
-			[
-				"install",
-				str(int(createDesktopShortcut)),
-				str(int(startOnLogon)),
-				str(int(shouldTerminateRunningNVDA)),
-			],
-			wait=True,
-			handleAlreadyElevated=True,
-		)
+		with progressDialog.receiveRemoteProgress(installer._InstallStep):
+			res = systemUtils.execElevated(
+				config.SLAVE_FILENAME,
+				[
+					"install",
+					str(int(createDesktopShortcut)),
+					str(int(startOnLogon)),
+					str(int(shouldTerminateRunningNVDA)),
+				],
+				wait=True,
+				handleAlreadyElevated=True,
+			)
 		if res == 2:
 			raise installer.RetriableFailure
 		if copyPortableConfig:
@@ -748,6 +755,53 @@ def _getUniqueNewPortableDirectory(basePath: str) -> str:
 	return newPortableDirectory
 
 
+def _validatePortableDirectory(portableDirectory: str) -> str:
+	"""Expand and validate the destination directory entered in the Create Portable NVDA dialog.
+
+	:param portableDirectory: The directory as entered by the user.
+		It may include system variables, such as %temp%.
+	:return: The expanded directory, as an absolute path.
+	:raises DisplayableError: If the directory is empty or is not an absolute path.
+	"""
+	if not portableDirectory:
+		raise DisplayableError(
+			# Translators: The message displayed when the user has not specified a destination directory
+			# in the Create Portable NVDA dialog.
+			_("Please specify a directory in which to create the portable copy."),
+		)
+	expandedPortableDirectory = os.path.expandvars(portableDirectory)
+	if not os.path.isabs(expandedPortableDirectory):
+		drive, root, _tail = os.path.splitroot(expandedPortableDirectory)
+		if drive and not root:
+			# A drive letter with no backslash after it, such as "D:" or "D:folder",
+			# refers to the current directory on that drive, not to its root.
+			message = _(
+				# Translators: The message displayed when the user has specified a destination directory
+				# in the Create Portable NVDA dialog that has a drive letter with no backslash after it,
+				# such as "D:" or "D:folder".
+				# {drive} is the drive letter and colon the user typed, such as "D:".
+				# {path} is the destination directory the user specified.
+				"Please specify the absolute path where the portable copy should be created. "
+				"The drive letter must be followed by a backslash: "
+				"use {drive}\\ for the root of the drive, or {drive}\\folder for a folder on it.\n"
+				"Current path: {path}. ",
+			).format(drive=drive, path=expandedPortableDirectory)
+		else:
+			message = _(
+				# Translators: The message displayed when the user has not specified an absolute destination directory
+				# in the Create Portable NVDA dialog.
+				"Please specify the absolute path where the portable copy should be created. "
+				"It must start with a drive letter (e.g. C:\\). "
+				"It may include system variables (e.g. %temp%, %homepath%) as placeholders for parts of the path.\n"
+				"Current path: {path}. ",
+			).format(path=expandedPortableDirectory)
+		raise DisplayableError(message)
+	# isabs determines if the path is absolute, with or without a drive letter. abspath adds any missing initial
+	# components to that path to make it absolute from other contexts, by adding a drive letter/share path if
+	# needed. The OS's idea of the current drive is used, as in os.getcwd(). (#14681)
+	return os.path.abspath(expandedPortableDirectory)
+
+
 class PortableCreaterDialog(
 	gui.contextHelp.ContextHelpMixin,
 	wx.Dialog,  # wxPython does not seem to call base class initializer, put last in MRO
@@ -816,37 +870,11 @@ class PortableCreaterDialog(
 		self.CentreOnScreen()
 
 	def onCreatePortable(self, evt):
-		if not self.portableDirectoryEdit.Value:
-			gui.messageBox(
-				# Translators: The message displayed when the user has not specified a destination directory
-				# in the Create Portable NVDA dialog.
-				_("Please specify a directory in which to create the portable copy."),
-				# Translators: the title of an error dialog.
-				_("Error"),
-				wx.OK | wx.ICON_ERROR,
-			)
+		try:
+			expandedPortableDirectory = _validatePortableDirectory(self.portableDirectoryEdit.Value)
+		except DisplayableError as e:
+			e.displayError(self)
 			return
-		expandedPortableDirectory = os.path.expandvars(self.portableDirectoryEdit.Value)
-		if not os.path.isabs(expandedPortableDirectory):
-			gui.messageBox(
-				_(
-					# Translators: The message displayed when the user has not specified an absolute destination directory
-					# in the Create Portable NVDA dialog.
-					"Please specify the absolute path where the portable copy should be created. "
-					"It must start with a drive letter (e.g. C:). "
-					"It may include system variables (e.g. %temp%, %homepath%) as placeholders for parts of the path.\n"
-					"Current path: {path}. ",
-				).format(path=expandedPortableDirectory),
-				# Translators: The message title displayed when the user has not specified an absolute
-				# destination directory in the Create Portable NVDA dialog.
-				_("Error"),
-				wx.OK | wx.ICON_ERROR,
-			)
-			return
-		# isabs determines if the path is absolute, with or without a drive letter. abspath adds any missing initial
-		# components to that path to make it absolute from other contexts, by adding a drive letter/share path if
-		# needed. The OS's idea of the current drive is used, as in os.getcwd(). (#14681)
-		expandedPortableDirectory = os.path.abspath(expandedPortableDirectory)
 		if self.newFolderCheckBox.Value:
 			expandedPortableDirectory = _getUniqueNewPortableDirectory(expandedPortableDirectory)
 
