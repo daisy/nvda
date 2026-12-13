@@ -311,3 +311,7 @@ ARIA dpub roles all level
 	[Documentation]	Ensure dpub roles with all priority are read when the level is set to all.
 	[Tags]	chrome_dpub_roles
 	test_dpub_roles_level_all
+ARIA dpub roles roledescription
+	[Documentation]	Ensure dpub roles are reported before descriptions.
+	[Tags]	chrome_dpub_roles
+	test_dpub_roles_roledescription

@@ -3370,3 +3370,35 @@ def test_dpub_roles_level_all():
 	_doTest_dpubRoles(
 		reportingLevel=DpubRoleLevel.ALL,
 	)
+
+
+def test_dpub_roles_roledescription():
+	"""Test dpub roles when the role description is present."""
+	_chrome.prepareChrome(
+		"<div role='doc-abstract' "
+		"aria-roledescription='some description for speech' "
+		"aria-brailleroledescription='some description for braille'>"
+		"This is an abstract.</div>"
+	)
+	spy: NVDASpyLib = _NvdaLib.getSpyLib()
+	spy.set_configValue(REPORT_DPUB_ROLES, DpubRoleLevel.ALL.value)
+	spy.setBrailleCellCount(400)
+	actualSpeech, actualBraille = _pressKeyAndCollectSpeechAndBraille("control+downArrow", 1)
+	expectedSpeechParts = [
+		"abstract some description for speech",
+		"This is an abstract.",
+	]
+	expectedBrailleParts = [
+		"abstract some description for braille",
+		"This is an abstract.",
+	]
+	_asserts.speech_contains(
+		actualSpeech[0],
+		expectedSpeechParts,
+		message="Speech mismatch for role description",
+	)
+	_asserts.braille_contains(
+		actualBraille[0],
+		expectedBrailleParts,
+		message="Braille mismatch for role description",
+	)
