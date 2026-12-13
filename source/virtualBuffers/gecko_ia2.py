@@ -185,7 +185,9 @@ class Gecko_ia2_TextInfo(VirtualBufferTextInfo):
 			dpubRoleLevel = config.conf["documentFormatting"]["reportDpubRoles"]
 			if dpubRoleLevel >= dpubRole.priority:
 				roleText = f"{dpubRole.output} {roleText}" if roleText else dpubRole.output
-				roleTextBraille = f"{dpubRole.output} {roleTextBraille}" if roleTextBraille else dpubRole.output
+				roleTextBraille = (
+					f"{dpubRole.output} {roleTextBraille}" if roleTextBraille else dpubRole.output
+				)
 
 		if roleText:
 			attrs["roleText"] = roleText

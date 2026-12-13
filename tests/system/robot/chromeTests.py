@@ -3289,8 +3289,8 @@ def test_maxLineLength_upperLimit():
 def _get_dpubRoles_sample() -> str:
 	return """
 		<a role="doc-backlink" href="#">a backlink</a>
-		<p role="doc-colophon">This text has the role of colophon.</p>
-		<p role="doc-credit">This text has the role of credit.</p>
+		<div role="doc-colophon">This text has the role of colophon.</div>
+		<div role="doc-credit">This text has the role of credit.</div>
 	"""
 
 
