@@ -6,19 +6,20 @@
 """Logic for NVDA + Google Chrome tests"""
 
 import enum as _enum
-import typing
 import os
+import typing
+
+import NvdaLib as _NvdaLib
+from AssertsLib import AssertsLib as _AssertsLib
+
+# Imported for type information
+from ChromeLib import ChromeLib as _ChromeLib
 from robot.libraries.BuiltIn import BuiltIn
 
 # imported methods start with underscore (_) so they don't get imported into robot files as keywords
 from SystemTestSpy import (
 	_getLib,
 )
-
-# Imported for type information
-from ChromeLib import ChromeLib as _ChromeLib
-from AssertsLib import AssertsLib as _AssertsLib
-import NvdaLib as _NvdaLib
 
 _builtIn: BuiltIn = BuiltIn()
 _chrome: _ChromeLib = _getLib("ChromeLib")
