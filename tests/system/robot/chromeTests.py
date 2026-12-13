@@ -3317,7 +3317,7 @@ def _doTest_dpubRoles(reportingLevel: int):
 	for index, (role, content, dpubRoleLevel) in enumerate(expectedOutputs):
 		expectedSpeechParts = [content]
 		expectedBrailleParts = [content]
-		if reportingLevel != DpubRoleLevel.NONE and dpubRoleLevel >= reportingLevel:
+		if reportingLevel >= dpubRoleLevel:
 			expectedSpeechParts.insert(0, role)
 			expectedBrailleParts.insert(0, role)
 		_asserts.speech_matches(actualSpeech[index], SPEECH_SEP.join(expectedSpeechParts))
