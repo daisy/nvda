@@ -3335,8 +3335,29 @@ def _pressKeyAndCollectSpeechAndBraille(key: str, numberOfTimes: int) -> tuple[l
 	return actualSpeech, actualBraille
 
 
+def test_dpub_roles_level_none():
+	"""Test dpub roles when the level is set to none."""
+	_doTest_dpubRoles(
+		reportingLevel=DpubRoleLevel.NONE,
+	)
+
+
 def test_dpub_roles_level_some():
 	"""Test dpub roles when the level is set to some."""
 	_doTest_dpubRoles(
-		reportingLevel=1,
+		reportingLevel=DpubRoleLevel.SOME,
+	)
+
+
+def test_dpub_roles_level_most():
+	"""Test dpub roles when the level is set to most."""
+	_doTest_dpubRoles(
+		reportingLevel=DpubRoleLevel.MOST,
+	)
+
+
+def test_dpub_roles_level_all():
+	"""Test dpub roles when the level is set to all."""
+	_doTest_dpubRoles(
+		reportingLevel=DpubRoleLevel.ALL,
 	)
