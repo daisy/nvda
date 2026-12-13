@@ -298,5 +298,5 @@ Maximum line length upper limit
 ARIA dpub roles some level
 	[Documentation]	Ensure dpub roles with low or higher priority are read when level is set to some.
 	[Tags]	chrome_dpub_roles
-	test_dpub-roles-level-some
+	test_dpub_roles_level_some
 	
