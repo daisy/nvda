@@ -3338,5 +3338,5 @@ def _pressKeyAndCollectSpeechAndBraille(key: str, numberOfTimes: int) -> tuple[l
 def test_dpub_roles_level_some():
 	"""Test dpub roles when the level is set to some."""
 	_doTest_dpubRoles(
-		dpubRoleLevel=1,
+		reportingLevel=1,
 	)
