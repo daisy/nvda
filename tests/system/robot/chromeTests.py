@@ -3303,10 +3303,10 @@ class DpubRoleLevel(_enum.IntEnum):
 	ALL = 3
 
 
-def _doTest_dpubRoles(reportingLevel: int):
+def _doTest_dpubRoles(reportingLevel: DpubRoleLevel) -> None:
 	_chrome.prepareChrome(_get_dpubRoles_sample())
 	spy: NVDASpyLib = _NvdaLib.getSpyLib()
-	spy.set_configValue(REPORT_DPUB_ROLES, reportingLevel)
+	spy.set_configValue(REPORT_DPUB_ROLES, reportingLevel.value)
 	actualSpeech, actualBraille = _pressKeyAndCollectSpeechAndBraille("control+downArrow", 3)
 	expectedOutputs = [
 		# role, content, roleLevel.
