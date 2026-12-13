@@ -99,6 +99,7 @@ i13307
 	[Tags]	chrome_annotations
 	test_i13307
 
+
 ## chrome_table tests
 
 Table navigation with merged columns
@@ -290,3 +291,12 @@ Maximum line length upper limit
 	[Documentation]	With the maximum number of characters on one line set to 1000, a long paragraph is split at the last word boundary within 1000 characters.
 	[Tags]	chrome_misc
 	test_maxLineLength_upperLimit
+
+
+## ARIA dpub roles
+
+ARIA dpub roles
+	[Documentation]	Ensure dpub roles with low or higher priority are read when level is set to some.
+	[Tags]	chrome_dpub_roles
+	test_dpub-roles-some-level
+	

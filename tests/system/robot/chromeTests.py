@@ -70,6 +70,8 @@ AUTO_DIALECT_SWITCHING_KEY = ["speech", "autoDialectSwitching"]
 REPORT_LANGUAGE_KEY = ["speech", "reportLanguage"]
 REPORT_NOT_SUPPORTED_LANGUAGE_KEY = ["speech", "reportNotSupportedLanguage"]
 READ_DETAILS_GESTURE = "NVDA+d"
+REPORT_NOT_SUPPORTED_LANGUAGE_KEY = ["speech", "reportNotSupportedLanguage"]
+REPORT_DPUB_ROLES= ["documentFormatting", "reportDpubRoles"]
 
 
 def _getNoVBuf_AriaDetails_sample() -> str:
@@ -3280,3 +3282,41 @@ def test_maxLineLength_upperLimit():
 	_builtIn.should_be_equal_as_integers(len(actualSpeech.strip()), 800)
 	actualSpeech = _chrome.getSpeechAfterKey("downArrow")
 	_asserts.strings_match(actualSpeech, "After Test Case Marker")
+
+
+def _get_dpubRoles_sample() -> str:
+	return """
+		<h1>DPUB ARIA Test Suite</h1>
+		<a role="doc-backlink" href="#">a backlink</a>
+		<div role="doc-colophon">This text has the role of colophon.</div>
+		<div role="doc-abstract">This text in the div element has the role of abstract.</div>
+	"""
+
+
+def _doTest_dpubRoles(nvdaConfValues: "NVDASpyLib.NVDAConfMods"):
+	_chrome.prepareChrome(_get_dpubRoles_sample())
+	spy: NVDASpyLib = _NvdaLib.getSpyLib()
+	spy.modifyNVDAConfig(nvdaConfValues)
+
+	actualSpeech, actualBraille = _NvdaLib.getSpeechAndBrailleAfterKey("control+downArrow")
+	_asserts.speech_matches(
+		actualSpeech,
+		SPEECH_SEP.join(
+			[
+				"back link",
+			],
+		),
+	)
+	_asserts.braille_matches(
+		actualBraille,
+		"back link This text in the div element has the role of abstract."
+	)
+
+
+def test_dpub_roles_level_some():
+	"""Test dpub roles when the level is set to some."""
+	_doTest_dpubRoles(
+		nvdaConfValues= [
+			(REPORT_DPUB_ROLES, 1),
+		]
+	)
