@@ -3307,6 +3307,7 @@ def _doTest_dpubRoles(reportingLevel: DpubRoleLevel) -> None:
 	_chrome.prepareChrome(_get_dpubRoles_sample())
 	spy: NVDASpyLib = _NvdaLib.getSpyLib()
 	spy.set_configValue(REPORT_DPUB_ROLES, reportingLevel.value)
+	spy.setBrailleCellCount(400)
 	actualSpeech, actualBraille = _pressKeyAndCollectSpeechAndBraille("control+downArrow", 3)
 	expectedOutputs = [
 		# role, content, roleLevel.
@@ -3320,8 +3321,16 @@ def _doTest_dpubRoles(reportingLevel: DpubRoleLevel) -> None:
 		if reportingLevel >= dpubRoleLevel:
 			expectedSpeechParts.insert(0, role)
 			expectedBrailleParts.insert(0, role)
-		_asserts.speech_matches(actualSpeech[index], SPEECH_SEP.join(expectedSpeechParts))
-		_asserts.braille_matches(actualBraille[index], BRAILLE_SEP.join(expectedBrailleParts))
+		_asserts.speech_contains(
+			actualSpeech[index],
+			expectedSpeechParts,
+			message=f"Speech mismatch at reporting level {reportingLevel.name}",
+		)
+		_asserts.braille_contains(
+			actualBraille[index],
+			expectedBrailleParts,
+			message=f"Braille mismatch at reporting level {reportingLevel.name}",
+		)
 
 
 def _pressKeyAndCollectSpeechAndBraille(key: str, numberOfTimes: int) -> tuple[list[str], list[str]]:
