@@ -3286,7 +3286,6 @@ def test_maxLineLength_upperLimit():
 
 def _get_dpubRoles_sample() -> str:
 	return """
-		<h1>DPUB ARIA Test Suite</h1>
 		<a role="doc-backlink" href="#">a backlink</a>
 		<div role="doc-colophon">This text has the role of colophon.</div>
 		<div role="doc-abstract">This text in the div element has the role of abstract.</div>
@@ -3304,6 +3303,7 @@ def _doTest_dpubRoles(nvdaConfValues: "NVDASpyLib.NVDAConfMods"):
 		SPEECH_SEP.join(
 			[
 				"back link",
+				"a backlink",
 			],
 		),
 	)
