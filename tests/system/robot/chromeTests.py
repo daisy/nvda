@@ -3303,10 +3303,10 @@ class DpubRoleLevel(_enum.IntEnum):
 	ALL = 3
 
 
-def _doTest_dpubRoles(dpubRoleLevel: int):
+def _doTest_dpubRoles(reportingLevel: int):
 	_chrome.prepareChrome(_get_dpubRoles_sample())
 	spy: NVDASpyLib = _NvdaLib.getSpyLib()
-	spy.set_configValue(REPORT_DPUB_ROLES, dpubRoleLevel)
+	spy.set_configValue(REPORT_DPUB_ROLES, reportingLevel)
 	actualSpeech, actualBraille = _pressKeyAndCollectSpeechAndBraille("control+downArrow", 3)
 	expectedOutputs = [
 		# role, content, roleLevel.
@@ -3314,10 +3314,10 @@ def _doTest_dpubRoles(dpubRoleLevel: int):
 		("colophon", "This text has the role of colophon.", DpubRoleLevel.MOST),
 		("abstract", "This text in the div element has the role of abstract.", DpubRoleLevel.ALL),
 	]
-	for index, (role, content, roleLevel) in enumerate(expectedOutputs):
+	for index, (role, content, dpubRoleLevel) in enumerate(expectedOutputs):
 		expectedSpeechParts = [content]
 		expectedBrailleParts = [content]
-		if dpubRoleLevel >= roleLevel:
+		if dpubRoleLevel >= reportingLevel:
 			expectedSpeechParts.insert(0, role)
 			expectedBrailleParts.insert(0, role)
 		_asserts.speech_matches(actualSpeech[index], SPEECH_SEP.join(expectedSpeechParts))
