@@ -5,7 +5,8 @@
 
 """Logic for NVDA + Google Chrome tests"""
 
-import typing  # noqa: I001
+import enum as _enum
+import typing
 import os
 from robot.libraries.BuiltIn import BuiltIn
 
@@ -3292,31 +3293,49 @@ def _get_dpubRoles_sample() -> str:
 	"""
 
 
-def _doTest_dpubRoles(nvdaConfValues: "NVDASpyLib.NVDAConfMods"):
+class DpubRoleLevel(_enum.IntEnum):
+	"""Dpub role reporting levels, should match the configuration values used in NVDA."""
+
+	NONE = 0
+	SOME = 1
+	MOST = 2
+	ALL = 3
+
+
+def _doTest_dpubRoles(dpubRoleLevel: int):
 	_chrome.prepareChrome(_get_dpubRoles_sample())
 	spy: NVDASpyLib = _NvdaLib.getSpyLib()
-	spy.modifyNVDAConfig(nvdaConfValues)
+	spy.set_configValue(REPORT_DPUB_ROLES, dpubRoleLevel)
+	actualSpeech, actualBraille = _pressKeyAndCollectSpeechAndBraille("control+downArrow", 3)
+	expectedOutputs = [
+		# role, content, roleLevel.
+		("back link", "a backlink", DpubRoleLevel.SOME),
+		("colophon", "This text has the role of colophon.", DpubRoleLevel.MOST),
+		("abstract", "This text in the div element has the role of abstract.", DpubRoleLevel.ALL),
+	]
+	for index, (role, content, roleLevel) in enumerate(expectedOutputs):
+		expectedSpeechParts = [content]
+		expectedBrailleParts = [content]
+		if dpubRoleLevel >= roleLevel:
+			expectedSpeechParts.insert(0, role)
+			expectedBrailleParts.insert(0, role)
+		_asserts.speech_matches(actualSpeech[index], SPEECH_SEP.join(expectedSpeechParts))
+		_asserts.braille_matches(actualBraille[index], BRAILLE_SEP.join(expectedBrailleParts))
 
-	actualSpeech, actualBraille = _NvdaLib.getSpeechAndBrailleAfterKey("control+downArrow")
-	_asserts.speech_matches(
-		actualSpeech,
-		SPEECH_SEP.join(
-			[
-				"back link",
-				"a backlink",
-			],
-		),
-	)
-	_asserts.braille_matches(
-		actualBraille,
-		"back link a backlink",
-	)
+
+def _pressKeyAndCollectSpeechAndBraille(key: str, numberOfTimes: int) -> tuple[list[str], list[str]]:
+	actualSpeech: list[str] = []
+	actualBraille: list[str] = []
+	for _ in range(numberOfTimes):
+		speech, braille = _NvdaLib.getSpeechAndBrailleAfterKey(key)
+		# collect all output before asserting to show full picture of behavior.
+		actualSpeech.append(speech)
+		actualBraille.append(braille)
+	return actualSpeech, actualBraille
 
 
 def test_dpub_roles_level_some():
 	"""Test dpub roles when the level is set to some."""
 	_doTest_dpubRoles(
-		nvdaConfValues=[
-			(REPORT_DPUB_ROLES, 1),
-		],
+		dpubRoleLevel=1,
 	)
