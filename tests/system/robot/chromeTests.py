@@ -3309,7 +3309,7 @@ def _doTest_dpubRoles(nvdaConfValues: "NVDASpyLib.NVDAConfMods"):
 	)
 	_asserts.braille_matches(
 		actualBraille,
-		"back link This text in the div element has the role of abstract.",
+		"back link a backlink",
 	)
 
 
