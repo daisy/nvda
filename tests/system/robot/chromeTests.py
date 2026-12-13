@@ -3289,8 +3289,8 @@ def test_maxLineLength_upperLimit():
 def _get_dpubRoles_sample() -> str:
 	return """
 		<a role="doc-backlink" href="#">a backlink</a>
-		<div role="doc-colophon">This text has the role of colophon.</div>
-		<div role="doc-abstract">This text in the div element has the role of abstract.</div>
+		<p role="doc-colophon">This text has the role of colophon.</p>
+		<p role="doc-credit">This text has the role of credit.</p>
 	"""
 
 
@@ -3312,7 +3312,7 @@ def _doTest_dpubRoles(reportingLevel: int):
 		# role, content, roleLevel.
 		("back link", "a backlink", DpubRoleLevel.SOME),
 		("colophon", "This text has the role of colophon.", DpubRoleLevel.MOST),
-		("abstract", "This text in the div element has the role of abstract.", DpubRoleLevel.ALL),
+		("credit", "This text has the role of credit.", DpubRoleLevel.ALL),
 	]
 	for index, (role, content, dpubRoleLevel) in enumerate(expectedOutputs):
 		expectedSpeechParts = [content]
