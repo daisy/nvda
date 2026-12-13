@@ -71,7 +71,7 @@ REPORT_LANGUAGE_KEY = ["speech", "reportLanguage"]
 REPORT_NOT_SUPPORTED_LANGUAGE_KEY = ["speech", "reportNotSupportedLanguage"]
 READ_DETAILS_GESTURE = "NVDA+d"
 REPORT_NOT_SUPPORTED_LANGUAGE_KEY = ["speech", "reportNotSupportedLanguage"]
-REPORT_DPUB_ROLES= ["documentFormatting", "reportDpubRoles"]
+REPORT_DPUB_ROLES = ["documentFormatting", "reportDpubRoles"]
 
 
 def _getNoVBuf_AriaDetails_sample() -> str:
@@ -3309,14 +3309,14 @@ def _doTest_dpubRoles(nvdaConfValues: "NVDASpyLib.NVDAConfMods"):
 	)
 	_asserts.braille_matches(
 		actualBraille,
-		"back link This text in the div element has the role of abstract."
+		"back link This text in the div element has the role of abstract.",
 	)
 
 
 def test_dpub_roles_level_some():
 	"""Test dpub roles when the level is set to some."""
 	_doTest_dpubRoles(
-		nvdaConfValues= [
+		nvdaConfValues=[
 			(REPORT_DPUB_ROLES, 1),
-		]
+		],
 	)
