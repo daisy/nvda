@@ -191,6 +191,8 @@ class Gecko_ia2_TextInfo(VirtualBufferTextInfo):
 
 		if roleText:
 			attrs["roleText"] = roleText
+		if roleTextBraille:
+			attrs["roleTextBraille"] = roleTextBraille
 		landmark = next((xr for xr in xmlRoles if xr in aria.landmarkRoles), None)
 		if landmark and role != controlTypes.Role.LANDMARK and landmark != xmlRoles[0]:
 			# Ignore the landmark role
