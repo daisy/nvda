@@ -3378,7 +3378,7 @@ def test_dpub_roles_roledescription():
 		"<div role='doc-abstract' "
 		"aria-roledescription='some description for speech' "
 		"aria-brailleroledescription='some description for braille'>"
-		"This is an abstract.</div>"
+		"This is an abstract.</div>",
 	)
 	spy: NVDASpyLib = _NvdaLib.getSpyLib()
 	spy.set_configValue(REPORT_DPUB_ROLES, DpubRoleLevel.ALL.value)
