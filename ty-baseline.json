@@ -24145,6 +24145,18 @@
         "lineCount": 1
       },
       {
+        "rule": "missing-union-attribute",
+        "startColumn": 4,
+        "endColumn": 30,
+        "lineCount": 1
+      },
+      {
+        "rule": "missing-union-attribute",
+        "startColumn": 2,
+        "endColumn": 28,
+        "lineCount": 1
+      },
+      {
         "rule": "not-subscriptable",
         "startColumn": 5,
         "endColumn": 26,
@@ -29562,8 +29574,20 @@
       },
       {
         "rule": "not-subscriptable",
+        "startColumn": 20,
+        "endColumn": 53,
+        "lineCount": 1
+      },
+      {
+        "rule": "not-subscriptable",
         "startColumn": 3,
         "endColumn": 36,
+        "lineCount": 1
+      },
+      {
+        "rule": "not-subscriptable",
+        "startColumn": 2,
+        "endColumn": 35,
         "lineCount": 1
       },
       {
@@ -38434,6 +38458,12 @@
         "rule": "missing-attribute",
         "startColumn": 16,
         "endColumn": 46,
+        "lineCount": 1
+      },
+      {
+        "rule": "not-subscriptable",
+        "startColumn": 19,
+        "endColumn": 52,
         "lineCount": 1
       },
       {
