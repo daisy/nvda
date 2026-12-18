@@ -3633,6 +3633,7 @@ class DocumentFormattingPanel(SettingsPanel):
 			"DocumentFormattingDpubRolesLevel",
 			self.dpubRolesLevelCombo,
 		)
+		assert config.conf is not None
 		reportDpubRoles = config.conf["documentFormatting"]["reportDpubRoles"]
 		self.dpubRolesLevelCombo.SetSelection(reportDpubRoles)
 
@@ -3659,6 +3660,7 @@ class DocumentFormattingPanel(SettingsPanel):
 		self.linkTypeCheckBox.Enable(evt.IsChecked())
 
 	def onSave(self):
+		assert config.conf is not None
 		config.conf["documentFormatting"]["detectFormatAfterCursor"] = (
 			self.detectFormatAfterCursorCheckBox.IsChecked()
 		)
