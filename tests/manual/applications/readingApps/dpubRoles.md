@@ -24,9 +24,6 @@ Let us assume you will first test in the Chrome or Edge browser. You have downlo
 
 This file is designed to be used for testing and to explain the DPUB Aria values and their priorities. Read through this file to become familiar  with the values and the priorities.
 
-
-1. Purpose
-
 This NVDA feature enables NVDA to announce additional information based on DPUB-ARIA roles encountered while reading and navigating digital publications.
 
 Each supported role has an assigned announcement priority. Users can control the amount of additional information announced by selecting one of four settings:
@@ -38,9 +35,9 @@ All: Announce all supported DPUB-ARIA roles, including low-priority roles.
 
 The purpose of testing is to verify that NVDA announces the appropriate information for each setting, suppresses announcements that should not occur, and continues to support normal reading and navigation.
 
-2. Preparing for Testing
-
-Before beginning:
+1. Preparing for Testing
+1
+1efore beginning:
 
 Install or launch the NVDA build containing the proposed feature.
 Follow the provided instructions to enable DPUB-ARIA role announcements.
@@ -50,9 +47,9 @@ Familiarize yourself with the four settings: None, Some, Most, and All.
 
 The test document includes examples of the supported roles and should be used to verify the announcements produced by NVDA.
 
-3. Understanding the Expected Behavior
-
-The announcement settings are cumulative.
+1. Understanding the Expected Behavior
+1
+1he announcement settings are cumulative.
 
 Selecting a higher announcement level should include all announcements available at lower levels.
 
@@ -68,9 +65,9 @@ For example, a role assigned medium priority should be announced with Most and A
 
 The precise wording of each announcement should match the expected announcement defined for that role.
 
-4. Testing Each Announcement Setting
-Test 1: None
-
+1. Testing Each Announcement Setting
+1est 1: None
+1
 Objective: Verify that additional DPUB-ARIA announcements are completely suppressed.
 
 Set the announcement level to None.
@@ -144,9 +141,9 @@ Low-priority roles are announced.
 
 Pass criteria: Every supported DPUB-ARIA role produces its expected announcement.
 
-5. Verifying Announcement Accuracy
-
-In addition to checking whether announcements occur, verify their accuracy.
+1. Verifying Announcement Accuracy
+1
+1n addition to checking whether announcements occur, verify their accuracy.
 
 For each role:
 
@@ -173,9 +170,9 @@ The announcement does not obscure or replace the actual document content.
 
 Note: The announcement settings at which doc-glossref should be announced depend on its assigned priority in the proposed implementation.
 
-6. Testing Navigation and Reading Behavior
-
-Testers should verify that the feature behaves appropriately during different reading activities.
+1. Testing Navigation and Reading Behavior
+1
+1esters should verify that the feature behaves appropriately during different reading activities.
 
 Where supported by the application and document format, test the following.
 
@@ -227,9 +224,9 @@ Verify that all additional DPUB-ARIA announcements are suppressed again.
 
 Expected result: Each change immediately produces the behavior associated with the selected setting, without requiring additional action unless the feature documentation specifies otherwise.
 
-8. Testing for Unintended Behavior
-
-While testing, watch for the following problems:
+1. Testing for Unintended Behavior
+1
+1hile testing, watch for the following problems:
 
 A role is announced at an incorrect priority level.
 An expected announcement is missing.
@@ -243,9 +240,9 @@ A role without an assigned DPUB-ARIA announcement produces unexpected additional
 
 Report any such behavior, even if the primary priority tests pass.
 
-9. Evaluating the User Experience
-
-In addition to verifying technical correctness, please consider the following questions:
+1. Evaluating the User Experience
+1
+1n addition to verifying technical correctness, please consider the following questions:
 
 Are the additional announcements helpful in understanding the document?
 Do the announcements occur at appropriate times?
@@ -259,16 +256,13 @@ Which announcement setting would you prefer for everyday reading?
 
 Feedback about priority assignments is particularly valuable because the usefulness of an announcement may depend on the type of document being read.
 
-10. Reporting Test Results
-
-Please report problems and observations in the issue [Add support for ARIA DPub roles
+ 1. Reporting Test Results
+ 1
+ 1ease report problems and observations in the issue [Add support for ARIA DPub roles
  #20877](https://github.com/nvaccess/nvda/issues/20877#issuecomment-7811441781).
 
-
 For each problem, include:
-
 NVDA version/build:
-Browser or reading application:
 Application version:
 DPUB-ARIA role:
 Assigned priority:
