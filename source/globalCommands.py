@@ -1364,7 +1364,6 @@ class GlobalCommands(ScriptableObject):
 		category=SCRCAT_DOCUMENTFORMATTING,
 	)
 	def script_toggleReportDpubRoles(self, gesture: inputCore.InputGesture):
-		assert config.conf is not None
 		dpubRolesLevel = DpubRolesLevel
 		numVals = len(dpubRolesLevel)
 		state = dpubRolesLevel(

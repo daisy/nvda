@@ -182,7 +182,6 @@ class Gecko_ia2_TextInfo(VirtualBufferTextInfo):
 		xmlRoles = attrs.get("IAccessible2::attribute_xml-roles", "").split(" ")
 		dpubRole = next((dpubRoles.get(xmlRole) for xmlRole in xmlRoles if xmlRole in dpubRoles), None)
 		if dpubRole:
-			assert config.conf is not None
 			dpubRoleLevel = config.conf["documentFormatting"]["reportDpubRoles"]
 			if dpubRoleLevel >= dpubRole.priority:
 				roleText = f"{dpubRole.output} {roleText}" if roleText else dpubRole.output
