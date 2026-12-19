@@ -3295,7 +3295,7 @@ def _get_dpubRoles_sample() -> str:
 
 
 class DpubRoleLevel(_enum.IntEnum):
-	"""Dpub role reporting levels, should match the configuration values used in NVDA."""
+	"""DPUB role reporting levels, should match the configuration values used in NVDA."""
 
 	NONE = 0
 	SOME = 1
@@ -3345,35 +3345,35 @@ def _pressKeyAndCollectSpeechAndBraille(key: str, numberOfTimes: int) -> tuple[l
 
 
 def test_dpub_roles_level_none():
-	"""Test dpub roles when the level is set to none."""
+	"""Test DPUB roles when the level is set to none."""
 	_doTest_dpubRoles(
 		reportingLevel=DpubRoleLevel.NONE,
 	)
 
 
 def test_dpub_roles_level_some():
-	"""Test dpub roles when the level is set to some."""
+	"""Test DPUB roles when the level is set to some."""
 	_doTest_dpubRoles(
 		reportingLevel=DpubRoleLevel.SOME,
 	)
 
 
 def test_dpub_roles_level_most():
-	"""Test dpub roles when the level is set to most."""
+	"""Test DPUB roles when the level is set to most."""
 	_doTest_dpubRoles(
 		reportingLevel=DpubRoleLevel.MOST,
 	)
 
 
 def test_dpub_roles_level_all():
-	"""Test dpub roles when the level is set to all."""
+	"""Test DPUB roles when the level is set to all."""
 	_doTest_dpubRoles(
 		reportingLevel=DpubRoleLevel.ALL,
 	)
 
 
 def test_dpub_roles_roledescription():
-	"""Test dpub roles when the role description is present."""
+	"""Test DPUB roles when the role description is present."""
 	_chrome.prepareChrome(
 		"<div role='doc-abstract' "
 		"aria-roledescription='some description for speech' "
