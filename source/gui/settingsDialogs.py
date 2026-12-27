@@ -3295,6 +3295,8 @@ class DocumentFormattingPanel(SettingsPanel):
 
 		sHelper.addItem(wx.StaticText(self, label=self.panelDescription))
 
+		assert config.conf is not None
+
 		# Translators: This is the label for a group of document formatting options in the
 		# document formatting settings panel
 		fontGroupText = _("Font")
@@ -3625,7 +3627,7 @@ class DocumentFormattingPanel(SettingsPanel):
 		self.dpubRolesLevelCombo = sHelper.addLabeledControl(
 			# Translators: This is the label for a combobox controlling the reporting of DPUB roles in the document formatting settings panel.
 			# Possible choices are None, Some, Most, or All.
-			_("DPUB roles:"),
+			_("DPUB roles reporting:"),
 			wx.Choice,
 			choices=dpubRolesChoices,
 		)
@@ -3659,6 +3661,7 @@ class DocumentFormattingPanel(SettingsPanel):
 		self.linkTypeCheckBox.Enable(evt.IsChecked())
 
 	def onSave(self):
+		assert config.conf is not None
 		config.conf["documentFormatting"]["detectFormatAfterCursor"] = (
 			self.detectFormatAfterCursorCheckBox.IsChecked()
 		)
