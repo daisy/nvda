@@ -6,7 +6,7 @@
 # Łukasz Golonka, Aaron Cannon, Adriani90, André-Abush Clause, Dawid Pieper,
 # Takuya Nishimoto, jakubl7545, Tony Malykh, Rob Meredith,
 # Burman's Computer and Education Ltd, hwf1324, Cary-rowen, Christopher Proß, Tianze
-# Neil Soiffer, Ryan McCleary, Wang Chong, Kefas Lungu, Andrew Johnson, Carter Temm, DAISY Consortium, Noelia Ruiz Martínez.
+# Neil Soiffer, Ryan McCleary, Wang Chong, Kefas Lungu, Andrew Johnson, Carter Temm, DAISY Consortium, George Kerscher, Noelia Ruiz Martínez.
 # This file may be used under the terms of the GNU General Public License, version 2 or later, as modified by the NVDA license.
 # For full terms and any additional permissions, see the NVDA license file: https://github.com/nvaccess/nvda/blob/master/copying.txt
 
@@ -3623,9 +3623,9 @@ class DocumentFormattingPanel(SettingsPanel):
 
 		dpubRolesChoices = [i.displayString for i in DpubRolesLevel]
 		self.dpubRolesLevelCombo = sHelper.addLabeledControl(
-			# Translators: This is the label for a combobox controlling the reporting of dpub roles in the document formatting settings panel.
+			# Translators: This is the label for a combobox controlling the reporting of DPUB roles in the document formatting settings panel.
 			# Possible choices are None, Some, Most, or All.
-			_("Dpub roles reporting:"),
+			_("DPUB roles:"),
 			wx.Choice,
 			choices=dpubRolesChoices,
 		)

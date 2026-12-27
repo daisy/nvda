@@ -2,7 +2,8 @@
 # Copyright (C) 2006-2026 NV Access Limited, Peter Vágner, Aleksey Sadovoy, Rui Batista, Joseph Lee,
 # Leonard de Ruijter, Derek Riemer, Babbage B.V., Davy Kager, Ethan Holliger, Łukasz Golonka, Accessolutions,
 # Julien Cochuyt, Jakub Lukowicz, Bill Dengler, Cyrille Bougot, Rob Meredith, Luke Davis,
-# Burman's Computer and Education Ltd, Cary-rowen, Carter Temm.
+# Burman's Computer and Education Ltd, Cary-rowen, Carter Temm,
+# DAISY Consortium, George Kerscher, Noelia Ruiz Martínez.
 # This file may be used under the terms of the GNU General Public License, version 2 or later, as modified by the NVDA license.
 # For full terms and any additional permissions, see the NVDA license file: https://github.com/nvaccess/nvda/blob/master/copying.txt
 
@@ -1359,8 +1360,8 @@ class GlobalCommands(ScriptableObject):
 		ui.message(state)
 
 	@script(
-		# Translators: Input help mode message for toggle report line indentation command.
-		description=_("Cycles through dpubRoles settings"),
+		# Translators: Input help mode message for cycle report DPUB roles command.
+		description=_("Cycles through DPUB roles settings"),
 		category=SCRCAT_DOCUMENTFORMATTING,
 	)
 	def script_toggleReportDpubRoles(self, gesture: inputCore.InputGesture):
@@ -1370,9 +1371,9 @@ class GlobalCommands(ScriptableObject):
 			(config.conf.getConfigValue("documentFormatting", "reportDpubRoles") + 1) % numVals,
 		)
 		config.conf.setConfigValue(state.value, "documentFormatting", "reportDpubRoles")
-		# Translators: A message reported when cycling through dpub roles settings.
+		# Translators: A message reported when cycling through DPUB roles settings.
 		# {mode} will be replaced with the mode; i.e. None, Most, Some or All.
-		ui.message(_("Report dpub roles {mode}").format(mode=state.displayString))
+		ui.message(_("Report DPUB roles {mode}").format(mode=state.displayString))
 
 	@script(
 		description=_(
